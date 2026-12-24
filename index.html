@@ -861,6 +861,23 @@ section.cinema { padding-block: 0; }
   display: flex;
   flex-direction: column;
 }
+/* first four projects show; the button opens the rest. Without JS, all show. */
+.js .proj-grid:not(.is-open) .proj:nth-child(n+5) { display: none; }
+.proj-more { display: none; }
+.js .proj-more {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 13px 28px;
+  font-family: var(--sans);
+  font-size: .85rem;
+  font-weight: 500;
+  color: var(--dark-section-text);
+  background: transparent;
+  border: 1px solid var(--d-border-strong);
+  cursor: pointer;
+  transition: color .22s ease, border-color .22s ease;
+}
+.proj-more:hover { color: var(--sand); border-color: var(--sand); }
 .proj.feat { border-top: 1px solid var(--d-border-strong); }
 
 .proj-lbl {
@@ -1102,10 +1119,10 @@ section.cinema { padding-block: 0; }
       <ul class="nav-links">
         <li><a href="#home">Home</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#education">Education</a></li>
         <li><a href="#certificates">Certificates</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a href="mailto:shivaniwhachal24@gmail.com" class="nav-cta">Hire Me</a>
@@ -1271,6 +1288,222 @@ section.cinema { padding-block: 0; }
         <div class="cinema-cue" aria-hidden="true"><span class="cue-rule"></span><span class="cue-dot"></span></div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section projects">
+  <div class="container">
+    <div class="section-head reveal flip-in">
+      <p class="eyebrow">Work</p>
+      <h2 class="section-title">Projects</h2>
+    </div>
+    <div class="proj-grid reveal flip-in" id="proj-grid">
+      <article class="proj feat reveal">
+        <p class="proj-lbl">n8n · Gemini API · AI Automation</p>
+        <h3 class="proj-name">Construction Incident Triage</h3>
+        <p class="proj-desc">n8n workflow that takes a site incident report from a form, sets a minimum urgency with fixed safety rules, and lets AI raise it but never lower it. It alerts the manager on Telegram and email, logs every report in Google Sheets and sends a daily list of open incidents. Working demo with test data.</p>
+        <div class="tags">
+          <span class="tag">n8n</span><span class="tag">Gemini API</span><span class="tag">JavaScript</span><span class="tag">Google Sheets API</span><span class="tag">Telegram Bot API</span><span class="tag">Gmail API</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/construction-incident-triage" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+          <a href="https://lnkd.in/p/gmsq7wkU" target="_blank" rel="noopener noreferrer" class="proj-link">How It Works →</a>
+        </div>
+        <p class="proj-source">Personal project</p>
+      </article>
+
+      <article class="proj feat reveal">
+        <p class="proj-lbl">n8n · Gemini API · AI Automation</p>
+        <h3 class="proj-name">PSU Tender Digest</h3>
+        <p class="proj-desc">n8n workflow that reads the Coal India, BHEL and NTPC tender portals, finds the new tenders, uses AI to label each one by sector and summarise it, then sends one digest to Telegram and email. It checks its own delivery and flags the run if a message fails.</p>
+        <div class="tags">
+          <span class="tag">n8n</span><span class="tag">Gemini API</span><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Telegram Bot API</span><span class="tag">Gmail API</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/psu-tender-digest" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+          <a href="https://www.linkedin.com/posts/shivaniwhachal24_n8n-automation-ai-ugcPost-7541328385877114880-Iq_m/" target="_blank" rel="noopener noreferrer" class="proj-link">How It Works →</a>
+        </div>
+        <p class="proj-source">Personal project</p>
+      </article>
+
+      <article class="proj feat reveal">
+        <p class="proj-lbl">Spyne · Claude API · AI Ops</p>
+        <h3 class="proj-name">Claude API Call Scoring System</h3>
+        <p class="proj-desc">End-to-end AI pipeline: raw sales call transcript → Claude API → structured scored insight across 8 criteria. Zero manual steps. Surfaces coaching flags and objection patterns for the sales team.</p>
+        <div class="tags">
+          <span class="tag">Claude API</span><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">AI Automation</span>
+        </div>
+        <p class="proj-internal">Internal · Company Project</p>
+      </article>
+
+      <article class="proj feat reveal">
+        <p class="proj-lbl">Spyne · AI · Automation</p>
+        <h3 class="proj-name">Vini Call Workflow Automation</h3>
+        <p class="proj-desc">n8n + Google Sheets workflow that automatically filters, tags, and surfaces the right call recordings for demo presentations — saving 5–6 hours per week of manual review work.</p>
+        <div class="tags">
+          <span class="tag">n8n</span><span class="tag">Google Sheets</span><span class="tag">Automation</span>
+        </div>
+        <p class="proj-internal">Internal · Company Project</p>
+      </article>
+
+      <article class="proj feat reveal">
+        <p class="proj-lbl">Spyne · Marketing Analytics</p>
+        <h3 class="proj-name">Demand Generation Analytics Dashboard</h3>
+        <p class="proj-desc">Executive dashboard monitoring SEO and AEO visibility, paid campaigns, organic traffic and inbound lead performance, using <strong>UTM tracking</strong> to attribute sources. Tracks 8 core funnel metrics from impressions through to closure ARR with monthly comparisons.</p>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">HTML</span><span class="tag">Metabase</span><span class="tag">UTM Tracking</span>
+        </div>
+        <p class="proj-internal">Internal · Company Project</p>
+      </article>
+
+      <article class="proj feat reveal">
+        <p class="proj-lbl">Spyne · CRM Analytics</p>
+        <h3 class="proj-name">HubSpot Lead Journey Analytics</h3>
+        <p class="proj-desc">Real-time CRM analytics platform visualising customer journeys and inbound lead interactions — lead sources, visited pages, lifecycle milestones and lead scores — deployed on Railway to support intent-based prioritisation.</p>
+        <div class="tags">
+          <span class="tag">HubSpot API</span><span class="tag">Railway</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span>
+        </div>
+        <p class="proj-internal">Internal · Company Project</p>
+      </article>
+
+      <article class="proj feat reveal">
+        <p class="proj-lbl">Spyne · Marketing Operations</p>
+        <h3 class="proj-name">Design Request &amp; Creative Capacity System</h3>
+        <p class="proj-desc">Centralised creative operations system built end to end, tracking request lifecycle from In Progress → Review → Feedback → Completed, with visibility into production volume, pending workload and available design bandwidth.</p>
+        <div class="tags">
+          <span class="tag">Workflow Automation</span><span class="tag">Google Apps Script</span><span class="tag">Reporting Automation</span>
+        </div>
+        <p class="proj-internal">Internal · Company Project</p>
+      </article>
+
+      <article class="proj feat reveal">
+        <p class="proj-lbl">Spyne · CEO's Office</p>
+        <h3 class="proj-name">Customer Visit &amp; Meeting Intelligence Application</h3>
+        <p class="proj-desc">Working application centralising customer visit and meeting information — which customers were visited, meeting details and discussion outcomes — giving leadership a reference for customer-facing activity.</p>
+        <div class="tags">
+          <span class="tag">Application Development</span><span class="tag">Supabase</span><span class="tag">Vercel</span>
+        </div>
+        <p class="proj-internal">Internal · Company Project</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">Power BI · Hospitality Domain</p>
+        <h3 class="proj-name">Hospitality Performance Analytics</h3>
+        <p class="proj-desc">Created a Power BI dashboard for hotel performance analysis, featuring key metrics like revenue, RevPAR, ADR, and occupancy rates. Used DAX for dynamic calculations, interactive slicers, and data modeling. The dashboard provides insights into booking trends, market performance.</p>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Advanced Excel</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/Hospitality-Domain_PowerBi" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+          <a href="https://app.powerbi.com/view?r=eyJrIjoiNDZhNmQyYTYtMzI2MC00MTkxLWEwODEtMWY0NWU0NWM3ZTgyIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener noreferrer" class="proj-link">Live Dashboard →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">Power BI · Telecom</p>
+        <h3 class="proj-name">Telecom Project Insight</h3>
+        <p class="proj-desc">Led a data-driven project to evaluate Atliqo&rsquo;s performance after the 5G rollout, combining SQL analysis with Power BI to deliver strategic insights and visualizations. The dashboard highlighted a &#8377;32B revenue jump and shifts in plan-level performance.</p>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/Telecom-Domain" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+          <a href="https://app.powerbi.com/view?r=eyJrIjoiZDQzZTM1NjgtZDI4Mi00NjU4LWExMmYtZjVkODlhODQ5NDIwIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener noreferrer" class="proj-link">Live Dashboard →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">Power BI · Sales</p>
+        <h3 class="proj-name">Atliq Sales-Insight</h3>
+        <p class="proj-desc">Analyzed AtliQ&rsquo;s sales data using SQL and Power BI to uncover revenue trends and identify high-performing markets and customers. Focused on profitability and performance insights across regions and product lines.</p>
+        <div class="tags">
+          <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/AtliqSales-Insight-Project" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+          <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRjOTUyYzAtM2UxYi00OWMyLThlNGEtYWIzNzdkNjg1Y2RiIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener noreferrer" class="proj-link">Live Dashboard →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">SQL · Sales</p>
+        <h3 class="proj-name">Walmart Sales Data Analysis</h3>
+        <p class="proj-desc">This project explores Walmart Sales data to analyze top-performing branches, product trends, and customer behavior. It involves data wrangling, feature engineering, and EDA to uncover insights on sales strategies, peak sales periods, customer segments, and profitability.</p>
+        <div class="tags">
+          <span class="tag">MySQL</span><span class="tag">ETL</span><span class="tag">EDA</span><span class="tag">Advanced Excel</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/WalnutSaleCaseStudy" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+          <a href="https://medium.com/@shivaniwhachal24/walnut-sales-case-study-cea9916a12c1" target="_blank" rel="noopener noreferrer" class="proj-link">Read on Medium →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">Python · Sales</p>
+        <h3 class="proj-name">Sales Product Analysis and Visualization Using Python</h3>
+        <p class="proj-desc">This project explores a Kaggle dataset using Python in Jupyter Notebook. It involves data analysis, visualization, and storytelling using libraries like Seaborn and Plotly. The workflow highlights Python&rsquo;s power in uncovering insights through exploratory data analysis and interactive visualizations.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Jupyter Notebook</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/Sales-Product-Analysis" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+          <a href="https://medium.com/@shivaniwhachal24/data-analysis-and-visualization-with-python-in-jupyter-notebook-8157ad63a07c" target="_blank" rel="noopener noreferrer" class="proj-link">Read on Medium →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">Python · Social Media Analysis</p>
+        <h3 class="proj-name">YouTube Video Performance Analysis for Netflix India</h3>
+        <p class="proj-desc">This project analyzes YouTube video performance for Netflix India, identifying patterns between video attributes (duration, tags, publishing time) and viewer engagement. Insights aim to optimize content strategy for higher views, likes, and comments on the platform.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/YouTube-Video-Performance-Analysis-for-Netflix-India" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">Python · ETL, Manipulation</p>
+        <h3 class="proj-name">Data-Manipulation-SurveyMonkey</h3>
+        <p class="proj-desc">This script processes SurveyMonkey data collected from an employee question-answer survey. The company is interested in two key metrics: respondents with non-null answers, and repeated answers by the same respondent.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Jupyter Notebook</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/Data-Manipulation-SurveyMonkey" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+      <article class="proj reveal">
+        <p class="proj-lbl">Excel · Sales</p>
+        <h3 class="proj-name">Sales Project | Code Basics (AtliQ) | Excel Report</h3>
+        <p class="proj-desc">Designed and developed a comprehensive sales dashboard to uncover key revenue insights and market trends. Utilizing data modeling and advanced DAX measures, the analysis identified Amazon as the top revenue driver in 2021 ($82.1M) while highlighting underperforming entities like Nova ($0.4M). India led contribution with $161M in revenue.</p>
+        <div class="tags">
+          <span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Data Modeling</span>
+        </div>
+        <div class="proj-links">
+          <a href="https://github.com/shivaniwac/Sales_Performance_Excel-Atliq_Product-Report" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
+        </div>
+        <p class="proj-source">Challenge by CodeBasics</p>
+      </article>
+
+</div>
+
+    <button class="proj-more" type="button" id="proj-more" aria-expanded="false" aria-controls="proj-grid">Show more projects</button>
+
+    <p class="cb-note reveal">
+      More work on GitHub →
+      <a href="https://github.com/shivaniwac" target="_blank" rel="noopener noreferrer">github.com/shivaniwac</a>
+    </p>
   </div>
 </section>
 
@@ -1529,220 +1762,6 @@ section.cinema { padding-block: 0; }
   </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="section projects">
-  <div class="container">
-    <div class="section-head reveal flip-in">
-      <p class="eyebrow">Work</p>
-      <h2 class="section-title">Projects</h2>
-    </div>
-    <div class="proj-grid reveal flip-in">
-      <article class="proj feat reveal">
-        <p class="proj-lbl">n8n · Gemini API · AI Automation</p>
-        <h3 class="proj-name">Construction Incident Triage</h3>
-        <p class="proj-desc">n8n workflow that takes a site incident report from a form, sets a minimum urgency with fixed safety rules, and lets AI raise it but never lower it. It alerts the manager on Telegram and email, logs every report in Google Sheets and sends a daily list of open incidents. Working demo with test data.</p>
-        <div class="tags">
-          <span class="tag">n8n</span><span class="tag">Gemini API</span><span class="tag">JavaScript</span><span class="tag">Google Sheets API</span><span class="tag">Telegram Bot API</span><span class="tag">Gmail API</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/construction-incident-triage" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-          <a href="https://github.com/shivaniwac/construction-incident-triage/blob/main/docs/WORKFLOW.md" target="_blank" rel="noopener noreferrer" class="proj-link">How It Works →</a>
-        </div>
-        <p class="proj-source">Personal project</p>
-      </article>
-
-      <article class="proj feat reveal">
-        <p class="proj-lbl">n8n · Gemini API · AI Automation</p>
-        <h3 class="proj-name">PSU Tender Digest</h3>
-        <p class="proj-desc">n8n workflow that reads the Coal India, BHEL and NTPC tender portals, finds the new tenders, uses AI to label each one by sector and summarise it, then sends one digest to Telegram and email. It checks its own delivery and flags the run if a message fails.</p>
-        <div class="tags">
-          <span class="tag">n8n</span><span class="tag">Gemini API</span><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Telegram Bot API</span><span class="tag">Gmail API</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/psu-tender-digest" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-          <a href="https://www.linkedin.com/posts/shivaniwhachal24_n8n-automation-ai-ugcPost-7541328385877114880-Iq_m/" target="_blank" rel="noopener noreferrer" class="proj-link">How It Works →</a>
-        </div>
-        <p class="proj-source">Personal project</p>
-      </article>
-
-      <article class="proj feat reveal">
-        <p class="proj-lbl">Spyne · Claude API · AI Ops</p>
-        <h3 class="proj-name">Claude API Call Scoring System</h3>
-        <p class="proj-desc">End-to-end AI pipeline: raw sales call transcript → Claude API → structured scored insight across 8 criteria. Zero manual steps. Surfaces coaching flags and objection patterns for the sales team.</p>
-        <div class="tags">
-          <span class="tag">Claude API</span><span class="tag">Python</span><span class="tag">n8n</span><span class="tag">AI Automation</span>
-        </div>
-        <p class="proj-internal">Internal · Company Project</p>
-      </article>
-
-      <article class="proj feat reveal">
-        <p class="proj-lbl">Spyne · AI · Automation</p>
-        <h3 class="proj-name">Vini Call Workflow Automation</h3>
-        <p class="proj-desc">n8n + Google Sheets workflow that automatically filters, tags, and surfaces the right call recordings for demo presentations — saving 5–6 hours per week of manual review work.</p>
-        <div class="tags">
-          <span class="tag">n8n</span><span class="tag">Google Sheets</span><span class="tag">Automation</span>
-        </div>
-        <p class="proj-internal">Internal · Company Project</p>
-      </article>
-
-      <article class="proj feat reveal">
-        <p class="proj-lbl">Spyne · Marketing Analytics</p>
-        <h3 class="proj-name">Demand Generation Analytics Dashboard</h3>
-        <p class="proj-desc">Executive dashboard monitoring SEO and AEO visibility, paid campaigns, organic traffic and inbound lead performance, using <strong>UTM tracking</strong> to attribute sources. Tracks 8 core funnel metrics from impressions through to closure ARR with monthly comparisons.</p>
-        <div class="tags">
-          <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">HTML</span><span class="tag">Metabase</span><span class="tag">UTM Tracking</span>
-        </div>
-        <p class="proj-internal">Internal · Company Project</p>
-      </article>
-
-      <article class="proj feat reveal">
-        <p class="proj-lbl">Spyne · CRM Analytics</p>
-        <h3 class="proj-name">HubSpot Lead Journey Analytics</h3>
-        <p class="proj-desc">Real-time CRM analytics platform visualising customer journeys and inbound lead interactions — lead sources, visited pages, lifecycle milestones and lead scores — deployed on Railway to support intent-based prioritisation.</p>
-        <div class="tags">
-          <span class="tag">HubSpot API</span><span class="tag">Railway</span><span class="tag">REST APIs</span><span class="tag">Webhooks</span>
-        </div>
-        <p class="proj-internal">Internal · Company Project</p>
-      </article>
-
-      <article class="proj feat reveal">
-        <p class="proj-lbl">Spyne · Marketing Operations</p>
-        <h3 class="proj-name">Design Request &amp; Creative Capacity System</h3>
-        <p class="proj-desc">Centralised creative operations system built end to end, tracking request lifecycle from In Progress → Review → Feedback → Completed, with visibility into production volume, pending workload and available design bandwidth.</p>
-        <div class="tags">
-          <span class="tag">Workflow Automation</span><span class="tag">Google Apps Script</span><span class="tag">Reporting Automation</span>
-        </div>
-        <p class="proj-internal">Internal · Company Project</p>
-      </article>
-
-      <article class="proj feat reveal">
-        <p class="proj-lbl">Spyne · CEO's Office</p>
-        <h3 class="proj-name">Customer Visit &amp; Meeting Intelligence Application</h3>
-        <p class="proj-desc">Working application centralising customer visit and meeting information — which customers were visited, meeting details and discussion outcomes — giving leadership a reference for customer-facing activity.</p>
-        <div class="tags">
-          <span class="tag">Application Development</span><span class="tag">Supabase</span><span class="tag">Vercel</span>
-        </div>
-        <p class="proj-internal">Internal · Company Project</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">Power BI · Hospitality Domain</p>
-        <h3 class="proj-name">Hospitality Performance Analytics</h3>
-        <p class="proj-desc">Created a Power BI dashboard for hotel performance analysis, featuring key metrics like revenue, RevPAR, ADR, and occupancy rates. Used DAX for dynamic calculations, interactive slicers, and data modeling. The dashboard provides insights into booking trends, market performance.</p>
-        <div class="tags">
-          <span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Advanced Excel</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/Hospitality-Domain_PowerBi" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-          <a href="https://app.powerbi.com/view?r=eyJrIjoiNDZhNmQyYTYtMzI2MC00MTkxLWEwODEtMWY0NWU0NWM3ZTgyIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener noreferrer" class="proj-link">Live Dashboard →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">Power BI · Telecom</p>
-        <h3 class="proj-name">Telecom Project Insight</h3>
-        <p class="proj-desc">Led a data-driven project to evaluate Atliqo&rsquo;s performance after the 5G rollout, combining SQL analysis with Power BI to deliver strategic insights and visualizations. The dashboard highlighted a &#8377;32B revenue jump and shifts in plan-level performance.</p>
-        <div class="tags">
-          <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/Telecom-Domain" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-          <a href="https://app.powerbi.com/view?r=eyJrIjoiZDQzZTM1NjgtZDI4Mi00NjU4LWExMmYtZjVkODlhODQ5NDIwIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener noreferrer" class="proj-link">Live Dashboard →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">Power BI · Sales</p>
-        <h3 class="proj-name">Atliq Sales-Insight</h3>
-        <p class="proj-desc">Analyzed AtliQ&rsquo;s sales data using SQL and Power BI to uncover revenue trends and identify high-performing markets and customers. Focused on profitability and performance insights across regions and product lines.</p>
-        <div class="tags">
-          <span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Excel</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/AtliqSales-Insight-Project" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-          <a href="https://app.powerbi.com/view?r=eyJrIjoiZjRjOTUyYzAtM2UxYi00OWMyLThlNGEtYWIzNzdkNjg1Y2RiIiwidCI6ImM2ZTU0OWIzLTVmNDUtNDAzMi1hYWU5LWQ0MjQ0ZGM1YjJjNCJ9" target="_blank" rel="noopener noreferrer" class="proj-link">Live Dashboard →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">SQL · Sales</p>
-        <h3 class="proj-name">Walmart Sales Data Analysis</h3>
-        <p class="proj-desc">This project explores Walmart Sales data to analyze top-performing branches, product trends, and customer behavior. It involves data wrangling, feature engineering, and EDA to uncover insights on sales strategies, peak sales periods, customer segments, and profitability.</p>
-        <div class="tags">
-          <span class="tag">MySQL</span><span class="tag">ETL</span><span class="tag">EDA</span><span class="tag">Advanced Excel</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/WalnutSaleCaseStudy" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-          <a href="https://medium.com/@shivaniwhachal24/walnut-sales-case-study-cea9916a12c1" target="_blank" rel="noopener noreferrer" class="proj-link">Read on Medium →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">Python · Sales</p>
-        <h3 class="proj-name">Sales Product Analysis and Visualization Using Python</h3>
-        <p class="proj-desc">This project explores a Kaggle dataset using Python in Jupyter Notebook. It involves data analysis, visualization, and storytelling using libraries like Seaborn and Plotly. The workflow highlights Python&rsquo;s power in uncovering insights through exploratory data analysis and interactive visualizations.</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Seaborn</span><span class="tag">Plotly</span><span class="tag">Jupyter Notebook</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/Sales-Product-Analysis" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-          <a href="https://medium.com/@shivaniwhachal24/data-analysis-and-visualization-with-python-in-jupyter-notebook-8157ad63a07c" target="_blank" rel="noopener noreferrer" class="proj-link">Read on Medium →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">Python · Social Media Analysis</p>
-        <h3 class="proj-name">YouTube Video Performance Analysis for Netflix India</h3>
-        <p class="proj-desc">This project analyzes YouTube video performance for Netflix India, identifying patterns between video attributes (duration, tags, publishing time) and viewer engagement. Insights aim to optimize content strategy for higher views, likes, and comments on the platform.</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/YouTube-Video-Performance-Analysis-for-Netflix-India" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">Python · ETL, Manipulation</p>
-        <h3 class="proj-name">Data-Manipulation-SurveyMonkey</h3>
-        <p class="proj-desc">This script processes SurveyMonkey data collected from an employee question-answer survey. The company is interested in two key metrics: respondents with non-null answers, and repeated answers by the same respondent.</p>
-        <div class="tags">
-          <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Jupyter Notebook</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/Data-Manipulation-SurveyMonkey" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-      <article class="proj reveal">
-        <p class="proj-lbl">Excel · Sales</p>
-        <h3 class="proj-name">Sales Project | Code Basics (AtliQ) | Excel Report</h3>
-        <p class="proj-desc">Designed and developed a comprehensive sales dashboard to uncover key revenue insights and market trends. Utilizing data modeling and advanced DAX measures, the analysis identified Amazon as the top revenue driver in 2021 ($82.1M) while highlighting underperforming entities like Nova ($0.4M). India led contribution with $161M in revenue.</p>
-        <div class="tags">
-          <span class="tag">Excel</span><span class="tag">Power BI</span><span class="tag">Data Modeling</span>
-        </div>
-        <div class="proj-links">
-          <a href="https://github.com/shivaniwac/Sales_Performance_Excel-Atliq_Product-Report" target="_blank" rel="noopener noreferrer" class="proj-link">GitHub →</a>
-        </div>
-        <p class="proj-source">Challenge by CodeBasics</p>
-      </article>
-
-</div>
-
-    <p class="cb-note reveal">
-      More work on GitHub →
-      <a href="https://github.com/shivaniwac" target="_blank" rel="noopener noreferrer">github.com/shivaniwac</a>
-    </p>
-  </div>
-</section>
-
 <!-- CONTACT -->
 <section id="contact" class="section contact">
   <div class="container contact-grid">
@@ -1834,6 +1853,18 @@ window.addEventListener('load', function () {
   function syncMenu() { if (wide.matches) { closeMenu(); } }
   if (wide.addEventListener) { wide.addEventListener('change', syncMenu); }
   else if (wide.addListener) { wide.addListener(syncMenu); }
+
+  /* ---- show more projects ---- */
+  var projGrid = document.getElementById('proj-grid');
+  var projMore = document.getElementById('proj-more');
+  if (projGrid && projMore) {
+    projMore.addEventListener('click', function () {
+      var open = projGrid.classList.toggle('is-open');
+      projMore.setAttribute('aria-expanded', open ? 'true' : 'false');
+      projMore.textContent = open ? 'Show fewer projects' : 'Show more projects';
+      if (!open) { projMore.scrollIntoView({ block: 'center' }); }
+    });
+  }
 
   /* ---- active nav state ---- */
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
